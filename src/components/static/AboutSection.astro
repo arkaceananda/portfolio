@@ -1,0 +1,38 @@
+---
+import Section from "./Section.astro";
+import SectionHeader from "./SectionHeader.astro";
+import { aboutProfile } from "../../data/about";
+---
+
+<Section id="about">
+  <div class="mx-auto max-w-5xl px-6">
+    <SectionHeader
+      eyebrow="About"
+      title="Sedikit tentang saya"
+      description="Latar belakang, fokus belajar, dan arah pengembangan keahlian."
+    />
+    <div class="grid gap-8 md:grid-cols-[minmax(0,1fr)_260px] md:items-start">
+      <div class="space-y-4 text-sm leading-relaxed text-silver sm:text-base">
+        {aboutProfile.bio.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <dl class="grid grid-cols-2 gap-x-4 gap-y-4 rounded-xl border border-silver/20 bg-background p-5 text-sm md:grid-cols-1">
+        <div>
+          <dt class="font-mono text-[10px] uppercase tracking-widest text-silver-dim">Location</dt>
+          <dd class="mt-1 text-foreground">{aboutProfile.location}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[10px] uppercase tracking-widest text-silver-dim">Education</dt>
+          <dd class="mt-1 text-foreground">{aboutProfile.education}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[10px] uppercase tracking-widest text-silver-dim">Major</dt>
+          <dd class="mt-1 text-foreground">{aboutProfile.major}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[10px] uppercase tracking-widest text-silver-dim">Level</dt>
+          <dd class="mt-1 text-foreground">{aboutProfile.level}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</Section>

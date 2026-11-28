@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0] - 2026-11-28
+
+### Added
+
+- About section with a short narrative bio and factual panel (data placeholders in `src/data/about.ts`).
+- FAQ section at the bottom before Contact, using native `<details>` toggles; all items can be open at once.
+- GitHub CTA card as the last carousel item, with a blurred lock treatment and a direct link to the GitHub profile.
+- About and FAQ entries in desktop navigation and the mobile dock.
+
+### Changed
+
+- Projects icon now uses stacked folders; tooltips added via `title` attributes across navigation.
+- Tighter spacing for mobile footer and dock.
+- Carousel navigation is bounded at both ends, so the last GitHub card is reachable.
+- Bio and FAQ copy written in Indonesian without naming a specific second language.
+
+[0.12.0]: https://github.com/arkaceananda/portfolio/releases/tag/v0.12.0
+
 ## [0.11.2] - 2026-11-28
 
 ### Changed

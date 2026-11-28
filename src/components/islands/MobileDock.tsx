@@ -1,14 +1,23 @@
 import type { ReactNode } from "react";
-import { ArrowUp, LayoutGrid, Mail, Sparkles } from "lucide-react";
+import {
+  ArrowUp,
+  CircleQuestionMark,
+  Folders,
+  Mail,
+  Sparkles,
+  User,
+} from "lucide-react";
 
 import { Dock, DockIcon } from "@/components/magicui/dock";
 import ThemeToggle from "./ThemeToggle";
 import { navItems } from "@/data/navigation";
 
 const ICONS: Record<string, ReactNode> = {
-  "layout-grid": <LayoutGrid size={20} />,
+  user: <User size={20} />,
+  folders: <Folders size={20} />,
   sparkles: <Sparkles size={20} />,
   mail: <Mail size={20} />,
+  "circle-question-mark": <CircleQuestionMark size={20} />,
   "arrow-up": <ArrowUp size={20} />,
 };
 
@@ -16,7 +25,7 @@ export default function MobileDock() {
   return (
     <nav
       aria-label="Navigasi mobile"
-      className="fixed inset-x-0 bottom-0 z-50 flex justify-center pb-[calc(24px+env(safe-area-inset-bottom))] sm:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 flex justify-center pb-[calc(12px+env(safe-area-inset-bottom))] sm:hidden"
     >
       <Dock direction="middle" className="border-silver/20 bg-background/80">
         {navItems.map((item) => (
@@ -27,6 +36,7 @@ export default function MobileDock() {
             <a
               href={item.href}
               aria-label={item.label}
+              title={item.label}
               className="flex min-h-11 min-w-11 items-center justify-center"
             >
               {ICONS[item.icon] ?? null}

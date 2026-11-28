@@ -1,3 +1,11 @@
+export interface AboutProfile {
+  location: string;
+  education: string;
+  major: string;
+  level: string;
+  bio: string[];
+}
+
 export interface SocialLink {
   label: string;
   href: string;

@@ -1,0 +1,54 @@
+---
+import Section from "./Section.astro";
+import SectionHeader from "./SectionHeader.astro";
+
+const faqs = [
+  {
+    question: "Apa yang sedang kamu pelajari?",
+    answer: "Saya sedang memperdalam Kotlin dan Jetpack Compose untuk pengembangan Android, sambil terus bereksplorasi dengan berbagai bahasa dan pendekatan pemrograman lain.",
+  },
+  {
+    question: "Proyek apa yang pernah kamu buat?",
+    answer: "SIJAR (aplikasi inventaris peminjaman Android), BurjoOrder (sistem pemesanan berbasis web), dan deepClean (Command Line Interface (CLI) untuk membersihkan sistem Linux). Detail lengkap ada di GitHub:",
+    link: "https://github.com/arkaceananda",
+    linkLabel: "github.com/arkaceananda",
+  },
+  {
+    question: "Bagaimana cara menghubungimu?",
+    answer: "Silakan gunakan tautan kontak di bawah—saya terbuka untuk diskusi seputar Android, proyek, atau kolaborasi.",
+  },
+];
+---
+
+<Section id="faq">
+  <div class="mx-auto max-w-5xl px-6">
+    <SectionHeader
+      eyebrow="FAQ"
+      title="Pertanyaan singkat"
+      description="Ringkasan singkat tentang fokus, proyek, dan kontak."
+    />
+    <div class="grid items-start gap-3 md:grid-cols-3">
+      {
+        faqs.map((faq) => (
+          <details class="group rounded-xl border border-silver/20 bg-background p-5">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-fraunces text-base font-semibold text-foreground marker:hidden">
+              {faq.question}
+              <span aria-hidden="true" class="text-silver transition-transform group-open:rotate-180">⌄</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-silver">{faq.answer}</p>
+            {faq.link && (
+              <a
+                href={faq.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-2 inline-flex min-h-11 items-center font-mono text-xs text-foreground underline decoration-silver/40 underline-offset-4 hover:decoration-foreground"
+              >
+                {faq.linkLabel}
+              </a>
+            )}
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</Section>

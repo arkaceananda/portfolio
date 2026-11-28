@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import type { Project } from "@/types";
 import ProjectCard from "./ProjectCard";
+import GithubCard from "./GithubCard";
 
 interface ProjectCarouselProps {
   projects: Project[];
@@ -17,6 +18,7 @@ export default function ProjectCarousel({
   const viewportRef = useRef<HTMLDivElement>(null);
   const dragStart = useRef<number | null>(null);
   const count = projects.length;
+  const total = count + 1;
 
   const scrollToCard = useCallback((index: number, behavior: ScrollBehavior = "smooth") => {
     const viewport = viewportRef.current;
@@ -32,7 +34,7 @@ export default function ProjectCarousel({
   }, [count]);
 
   const step = (direction: -1 | 1): void => {
-    const next = (active + direction + count) % count;
+    const next = Math.max(0, Math.min(total - 1, active + direction));
     scrollToCard(next);
   };
 
@@ -110,27 +112,34 @@ export default function ProjectCarousel({
             <ProjectCard project={project} onOpen={() => onOpen(project)} />
           </div>
         ))}
+        <div data-carousel-card className="w-[min(85vw,22rem)] shrink-0 snap-center px-1 sm:w-[min(45vw,26rem)] lg:w-[min(30vw,22rem)]">
+          <GithubCard />
+        </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => step(-1)}
-        aria-label="Project sebelumnya"
-        className="absolute top-1/2 left-2 z-30 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full border border-silver/20 bg-background/80 text-foreground backdrop-blur-sm transition-colors hover:bg-silver/10"
-      >
-        <ChevronLeft size={20} />
-      </button>
-      <button
-        type="button"
-        onClick={() => step(1)}
-        aria-label="Project berikutnya"
-        className="absolute top-1/2 right-2 z-30 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full border border-silver/20 bg-background/80 text-foreground backdrop-blur-sm transition-colors hover:bg-silver/10"
-      >
-        <ChevronRight size={20} />
-      </button>
+      {active > 0 && (
+        <button
+          type="button"
+          onClick={() => step(-1)}
+          aria-label="Project sebelumnya"
+          className="absolute top-1/2 left-2 z-30 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full border border-silver/20 bg-background/80 text-foreground backdrop-blur-sm transition-colors hover:bg-silver/10"
+        >
+          <ChevronLeft size={20} />
+        </button>
+      )}
+      {active < total - 1 && (
+        <button
+          type="button"
+          onClick={() => step(1)}
+          aria-label="Project berikutnya"
+          className="absolute top-1/2 right-2 z-30 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full border border-silver/20 bg-background/80 text-foreground backdrop-blur-sm transition-colors hover:bg-silver/10"
+        >
+          <ChevronRight size={20} />
+        </button>
+      )}
 
       <p aria-live="polite" className="mt-4 text-center font-mono text-xs text-silver-dim">
-        {active + 1} / {count}
+        {active < count ? `${active + 1} / ${count}` : "GitHub"}
       </p>
     </div>
   );
