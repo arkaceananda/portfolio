@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.0] - 2026-11-29
+
+### Added
+
+- Hobby gallery section with BounceCards on desktop and a swipeable native image strip on mobile.
+- Ten hobby photos converted to WebP (~500 KB total) in `public/hobby/`.
+- Hobby entry in desktop navigation and mobile dock.
+
+### Changed
+
+- Removed "Back to top" from the mobile dock (the floating bubble button remains).
+- Replaced LinkedIn with Medium in social links and structured data (`sameAs`).
+
+[0.13.0]: https://github.com/arkaceananda/portfolio/releases/tag/v0.13.0
+
 ## [0.12.0] - 2026-11-28
 
 ### Added

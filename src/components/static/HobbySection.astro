@@ -1,0 +1,18 @@
+---
+import Section from "./Section.astro";
+import SectionHeader from "./SectionHeader.astro";
+import HobbyGallery from "../islands/HobbyGallery";
+---
+
+<Section id="hobby">
+  <div class="mx-auto max-w-5xl px-6">
+    <SectionHeader
+      eyebrow="Hobi"
+      title="Di luar coding"
+      description="Alam dan fotografi, sesekali mendaki saat ada kesempatan."
+    />
+    <div class="flex justify-center">
+      <HobbyGallery client:visible />
+    </div>
+  </div>
+</Section>
