@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 import BounceCards from "@/components/BounceCards";
 
 const images = Array.from({ length: 10 }, (_, index) =>
@@ -5,9 +7,19 @@ const images = Array.from({ length: 10 }, (_, index) =>
 );
 
 export default function HobbyGallery() {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 640px)");
+    const update = (): void => setIsDesktop(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
   return (
     <div className="flex w-full flex-col items-center gap-6">
-      <div className="hidden w-full justify-center sm:flex">
+      {isDesktop ? (
         <BounceCards
           images={images}
           containerWidth={460}
@@ -28,19 +40,23 @@ export default function HobbyGallery() {
           enableHover
           className="max-w-full"
         />
-      </div>
-
-      <div className="no-scrollbar flex w-full snap-x snap-mandatory gap-3 overflow-x-auto px-6 py-2 sm:hidden">
-        {images.map((src, index) => (
-          <img
-            key={src}
-            src={src}
-            alt={`Foto hobi ${index + 1}`}
-            loading="lazy"
-            className="aspect-square w-[72vw] max-w-[280px] shrink-0 snap-center rounded-xl border border-silver/20 object-cover"
-          />
-        ))}
-      </div>
+      ) : (
+        <div className="no-scrollbar flex w-full snap-x snap-mandatory gap-3 overflow-x-auto px-6 py-2">
+          {images.map((src, index) => (
+            <img
+              key={src}
+              src={src}
+              alt={`Foto hobi ${index + 1}`}
+              width={480}
+              height={480}
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
+              className="aspect-square w-[72vw] max-w-[280px] shrink-0 snap-center rounded-xl border border-silver/20 object-cover"
+            />
+          ))}
+        </div>
+      )}
 
       <p className="font-mono text-xs text-silver-dim">
         Alam &amp; fotografi — sesekali mendaki saat ada kesempatan.

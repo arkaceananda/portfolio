@@ -8,6 +8,10 @@ type Palette = 'dark' | 'light';
 
 interface ProfileCardProps {
   avatarUrl?: string;
+  avatarSrcSet?: string;
+  avatarSizes?: string;
+  avatarWidth?: number;
+  avatarHeight?: number;
   iconUrl?: string;
   miniAvatarUrl?: string;
   name?: string;
@@ -226,6 +230,10 @@ const isDark = (color: string): boolean | null => {
 
 const ProfileCard = ({
   avatarUrl = '',
+  avatarSrcSet,
+  avatarSizes,
+  avatarWidth,
+  avatarHeight,
   iconUrl,
   miniAvatarUrl,
   name = 'Javi A. Torres',
@@ -485,6 +493,10 @@ const ProfileCard = ({
               className={PHOTO}
               style={PHOTO_STYLE}
               src={avatarUrl}
+              srcSet={avatarSrcSet}
+              sizes={avatarSizes}
+              width={avatarWidth}
+              height={avatarHeight}
               alt={name || ''}
               loading="eager"
               fetchPriority="high"
