@@ -2,7 +2,6 @@ export interface AboutProfile {
   location: string;
   education: string;
   major: string;
-  level: string;
   bio: string[];
 }
 

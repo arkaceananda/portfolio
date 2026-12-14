@@ -60,6 +60,8 @@ export default function ProjectCarousel({
       });
       setActive(closest);
       cards.forEach((card, index) => {
+        // Kartu GitHub sengaja dikunci: latarnya blur, tapi ikon & teks tetap tajam.
+        if (card.hasAttribute("data-carousel-locked")) return;
         const distance = Math.min(
           Math.abs(index - closest),
           count - Math.abs(index - closest)
@@ -107,12 +109,12 @@ export default function ProjectCarousel({
             key={project.id}
             data-carousel-card
             data-active={index === active}
-            className="w-[min(85vw,22rem)] shrink-0 snap-center transition-all duration-300 sm:w-[min(45vw,26rem)] lg:w-[min(30vw,22rem)]"
+            className="flex w-[min(85vw,22rem)] shrink-0 snap-center self-stretch transition-all duration-300 sm:w-[min(45vw,26rem)] lg:w-[min(30vw,22rem)]"
           >
             <ProjectCard project={project} onOpen={() => onOpen(project)} />
           </div>
         ))}
-        <div data-carousel-card className="w-[min(85vw,22rem)] shrink-0 snap-center px-1 sm:w-[min(45vw,26rem)] lg:w-[min(30vw,22rem)]">
+        <div data-carousel-card data-carousel-locked className="flex w-[min(85vw,22rem)] shrink-0 snap-center self-stretch px-1 sm:w-[min(45vw,26rem)] lg:w-[min(30vw,22rem)]">
           <GithubCard />
         </div>
       </div>

@@ -4,7 +4,6 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import NavBar from "../components/static/NavBar.astro";
 import HeroSection from "../components/static/HeroSection.astro";
-import AboutSection from "../components/static/AboutSection.astro";
 import FaqSection from "../components/static/FaqSection.astro";
 import HobbySection from "../components/static/HobbySection.astro";
 import Section from "../components/static/Section.astro";
@@ -33,10 +32,8 @@ const projects: Project[] = entries.map((entry) => ({
   <main>
     <HeroSection />
 
-    <AboutSection />
-
     <Section id="projects">
-      <div class="mx-auto max-w-5xl px-6">
+      <div class="mx-auto max-w-[1200px] px-6">
         <SectionHeader
           eyebrow="Portfolio"
           title="Projects"
@@ -47,7 +44,7 @@ const projects: Project[] = entries.map((entry) => ({
     </Section>
 
     <Section id="skills">
-      <div class="mx-auto max-w-5xl px-6">
+      <div class="mx-auto max-w-[1200px] px-6">
         <SectionHeader
           eyebrow="Tech stack"
           title="Skills"

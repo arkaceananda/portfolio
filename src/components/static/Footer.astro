@@ -1,10 +1,10 @@
 ---
-import { navItems } from "../../data/navigation";
+import { footerItems } from "../../data/navigation";
 import { socialLinks } from "../../data/social";
 ---
 
 <footer class="footer-shell border-t border-silver/10">
-  <div class="mx-auto max-w-5xl px-6 py-8">
+  <div class="mx-auto max-w-[1200px] px-6 py-8">
     <div class="footer-grid">
       <div class="text-sm text-silver">
         <p class="font-mono text-xs uppercase tracking-[0.2em] text-silver-dim">
@@ -17,7 +17,7 @@ import { socialLinks } from "../../data/social";
       <nav aria-label="Menu footer" class="footer-nav">
         <ul class="flex flex-col gap-3">
           {
-            navItems.map((item) => (
+            footerItems.map((item) => (
               <li>
                 <a
                   href={item.href}

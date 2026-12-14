@@ -4,37 +4,44 @@ import HeroTerminal from "../islands/HeroTerminal";
 import HoverButton from "../islands/HoverButton";
 import Typewriter from "../islands/Typewriter";
 import HeroBackground from "../islands/HeroBackground";
+import { aboutProfile } from "../../data/about";
 ---
 
-<section id="top" class="relative isolate flex min-h-screen items-start bg-background py-12 sm:py-24">
+<section id="top" class="hero-parallax-scope relative isolate flex min-h-screen flex-col items-start bg-background py-12 sm:py-24">
   <HeroBackground client:idle />
 
-  <div class="relative z-10 mx-auto my-auto grid w-full max-w-5xl items-center gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+  <div class="relative z-10 mx-auto my-auto grid w-full max-w-[1200px] items-center gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_340px]">
     <div class="order-2 min-w-0 lg:order-1">
       <h1 class="sr-only">Arka Aceananda — Android Developer</h1>
-      <p class="animate-[fade-up_0.6s_ease-out] font-mono text-sm uppercase tracking-[0.2em] text-silver">
+      <p class="animate-[fade-up_0.6s_ease-out] font-mono text-xs uppercase tracking-[1.5px] text-silver-dim">
         Hello, I'm
       </p>
-      <div class="mt-4 animate-[fade-up_0.6s_ease-out_0.2s_both] text-xl text-silver sm:text-2xl">
+      <div class="mt-4 animate-[fade-up_0.6s_ease-out_0.2s_both] font-display text-3xl leading-[1.15] tracking-[-0.02em] text-foreground sm:text-5xl">
         <Typewriter client:idle />
       </div>
 
-      <div class="mt-10 w-full min-w-0 max-w-xl animate-[fade-up_0.6s_ease-out_0.3s_both]">
-        <HeroTerminal client:visible />
+      <div id="about" class="mt-10 w-full min-w-0 max-w-xl scroll-mt-24 animate-[fade-up_0.6s_ease-out_0.3s_both]">
+        <HeroTerminal
+          client:visible
+          bio={aboutProfile.bio}
+          location={aboutProfile.location}
+          education={aboutProfile.education}
+          major={aboutProfile.major}
+        />
       </div>
 
       <div class="mt-10 flex flex-wrap gap-4 animate-[fade-up_0.6s_ease-out_0.4s_both]">
         <HoverButton href="#projects" client:visible>Lihat Projects</HoverButton>
         <a
           href="#contact"
-          class="inline-flex min-h-11 items-center rounded-full border border-silver/20 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-silver/10"
+          class="inline-flex h-10 items-center rounded-lg border border-border bg-background px-5 text-sm font-medium text-foreground transition-colors hover:bg-silver/10"
         >
           Hubungi Saya
         </a>
       </div>
     </div>
 
-    <div class="order-1 flex justify-center lg:order-2">
+    <div class="hero-parallax order-1 flex w-full justify-center lg:order-2">
       <IntroCard client:visible />
     </div>
   </div>

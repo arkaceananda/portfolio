@@ -21,7 +21,7 @@ const faqs = [
 ---
 
 <Section id="faq">
-  <div class="mx-auto max-w-5xl px-6">
+  <div class="mx-auto max-w-[1200px] px-6">
     <SectionHeader
       eyebrow="FAQ"
       title="Pertanyaan singkat"
@@ -31,7 +31,7 @@ const faqs = [
       {
         faqs.map((faq) => (
           <details class="group rounded-xl border border-silver/20 bg-background p-5">
-            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-fraunces text-base font-semibold text-foreground marker:hidden">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-display text-base font-semibold text-foreground marker:hidden">
               {faq.question}
               <span aria-hidden="true" class="text-silver transition-transform group-open:rotate-180">⌄</span>
             </summary>

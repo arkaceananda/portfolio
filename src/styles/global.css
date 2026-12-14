@@ -23,9 +23,9 @@ body {
 
 @theme {
   /* Font */
-  --font-fraunces: "Fraunces", serif;
+  --font-display: "Newsreader", Georgia, serif;
   --font-inter: "Inter", sans-serif;
-  --font-mono: "DM Mono", monospace;
+  --font-mono: "JetBrains Mono", monospace;
 
   /* Warna dark (default) */
   --color-background: #0a0a0a;
@@ -40,22 +40,30 @@ body {
   --color-border: rgba(160, 160, 160, 0.1);
   --color-input: rgba(160, 160, 160, 0.1);
   --color-ring: #ffffff;
+  --color-surface-card: #1a1a1a;
+  --color-surface-dark: #141414;
+  --color-on-dark: #ffffff;
+  --color-success: #4ade80;
 }
 
 [data-theme="light"] {
-  /* Warna light — Coffee & Milk */
-  --color-background: #f4ecdf;
-  --color-foreground: #3b2a1a;
-  --color-silver: #3b2a1a;
-  --color-silver-dim: rgba(59, 42, 26, 0.6);
-  --color-term-user: #2e6e9e;
-  --color-primary: #3b2a1a;
-  --color-primary-foreground: #f4ecdf;
-  --color-accent: #3b2a1a;
-  --color-accent-foreground: #f4ecdf;
-  --color-border: rgba(59, 42, 26, 0.1);
-  --color-input: rgba(59, 42, 26, 0.1);
-  --color-ring: #3b2a1a;
+  /* Warna light — Claude: cream canvas, ink, coral CTA */
+  --color-background: #faf9f5;
+  --color-foreground: #141413;
+  --color-silver: #3d3d3a;
+  --color-silver-dim: rgba(61, 61, 58, 0.6);
+  --color-term-user: #a9583e;
+  --color-primary: #cc785c;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #cc785c;
+  --color-accent-foreground: #ffffff;
+  --color-border: #e6dfd8;
+  --color-input: #e6dfd8;
+  --color-ring: #cc785c;
+  --color-surface-card: #efe9de;
+  --color-surface-dark: #181715;
+  --color-on-dark: #faf9f5;
+  --color-success: #5db872;
 }
 
 .no-scrollbar {
@@ -70,7 +78,7 @@ body {
   --hero-ray-color: rgba(160, 160, 160, 0.22);
 }
 [data-theme="light"] {
-  --hero-ray-color: rgba(59, 42, 26, 0.2);
+  --hero-ray-color: rgba(204, 120, 92, 0.18);
 }
 [data-theme="light"] .hero-rays [class*="mix-blend-screen"] {
   mix-blend-mode: multiply;
@@ -79,11 +87,48 @@ body {
 /* Terminal (dipakai island HeroTerminal) */
 .terminal-prompt,
 .terminal-cmd,
-.terminal-out {
+.terminal-out,
+.terminal-scroll {
   font-family: var(--font-mono);
-  font-size: 18px;
-  line-height: 1.9;
+  font-size: 15px;
+  line-height: 1.8;
   overflow-wrap: anywhere;
+}
+
+/* Petunjuk bahwa isi terminal bisa di-scroll (shadow di tepi scrollport) */
+.terminal-scroll {
+  container-type: scroll-state;
+}
+.terminal-scroll::before,
+.terminal-scroll::after {
+  content: "";
+  display: block;
+  position: sticky;
+  block-size: 0.75rem;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.terminal-scroll::before {
+  inset-block-start: 0;
+  margin-block-end: -0.75rem;
+  background: radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.45), transparent);
+}
+.terminal-scroll::after {
+  inset-block-end: 0;
+  margin-block-start: -0.75rem;
+  background: radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.45), transparent);
+}
+@container scroll-state(scrollable: block-start) {
+  .terminal-scroll::before {
+    opacity: 1;
+  }
+}
+@container scroll-state(scrollable: block-end) {
+  .terminal-scroll::after {
+    opacity: 1;
+  }
 }
 
 /* Magic UI Terminal membungkus konten dalam <pre> (white-space: pre default) */
@@ -138,5 +183,26 @@ body {
   .cursor-blink {
     animation: none;
     opacity: 1;
+  }
+}
+
+/* Parallax ringan pada kartu hero — CSS scroll-driven, tanpa JS */
+@keyframes hero-drift {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+.hero-parallax-scope {
+  view-timeline: --hero-timeline;
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-parallax {
+      animation: hero-drift linear both;
+      animation-timeline: --hero-timeline;
+      animation-range: entry 0% exit 100%;
+    }
   }
 }

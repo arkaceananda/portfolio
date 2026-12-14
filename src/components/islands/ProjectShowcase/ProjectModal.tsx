@@ -43,7 +43,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         </button>
 
         <div className={hasPreview ? "md:col-span-3" : undefined}>
-          <h2 className="font-fraunces text-2xl font-semibold text-foreground">
+          <h2 className="font-display text-2xl font-semibold text-foreground">
             {project.title}
           </h2>
           <p className="mt-1 font-mono text-xs uppercase tracking-widest text-silver-dim">

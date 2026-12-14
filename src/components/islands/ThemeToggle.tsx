@@ -27,7 +27,7 @@ export default function ThemeToggle() {
       theme={theme}
       onThemeChange={handleThemeChange}
       aria-label="Ganti tema"
-      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-silver transition-colors hover:text-foreground [&_svg]:h-5 [&_svg]:w-5"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground [&_svg]:h-5 [&_svg]:w-5"
     />
   );
 }

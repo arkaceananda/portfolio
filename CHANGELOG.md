@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-12-14
+
+### Added
+
+- Claude-inspired light theme: cream canvas, ink text, coral primary CTAs, and dark navy surfaces. The existing dark theme is unchanged.
+- Floating theme toggle (top-right FAB), removed from the desktop navbar and mobile dock.
+- Newsreader display serif and JetBrains Mono, replacing Fraunces and DM Mono.
+- Project mockup cards with platform-specific chrome (browser, terminal, phone, window) and an intentional placeholder until assets are supplied.
+- Hero card parallax via CSS scroll-driven animations, with `prefers-reduced-motion` support.
+
+### Changed
+
+- Redesigned project cards: shorter mockup, larger serif title, tighter spacing, compact tech stack, feature highlight, and direct CTA row. Per-project accent colors no longer drive card styling.
+- GitHub CTA card is now permanently locked: blurred background with a sharp lock icon and label that stays readable when active.
+- About is merged into the hero as a single terminal session (`whoami` then `cat about.txt`); time is set once on load in `HH:MM` format with one blinking cursor.
+- Terminal is scrollable with a scroll-state shadow affordance and uniform monospace typography.
+- 96px section rhythm, 1200px max-width, editorial hero typography; nav and dock reduced to four items with About and FAQ kept in the footer.
+- Desktop nav, mobile dock, sections, and 404 page updated to the new font tokens.
+
+### Removed
+
+- Standalone About section and its `scroll-reveal` CSS; the temporary `Reveal` island and unused font packages.
+- `level` from the about profile, its type, and the terminal output.
+
+[1.0.0]: https://github.com/arkaceananda/portfolio/releases/tag/v1.0.0
+
 ## [0.13.1] - 2026-11-30
 
 ### Changed
